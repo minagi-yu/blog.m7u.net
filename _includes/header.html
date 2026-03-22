@@ -1,65 +1,31 @@
-<header class="site-header">
-  {%- assign page_paths = site.pages | map: 'path' -%}
-  <a class="site-meta" href="{{ "/" | relative_url }}">
-    {%- if site.logo -%}
-      <div class="site-logo">
-        <img src="{{ site.logo | escape | relative_url }}" alt="website's logo">
-      </div>
-    {%- endif -%}
-    <div class="site-title">{{ site.title | escape }}</div>
-    <div class="site-description">{{ site.description | escape }}</div>
-  </a>
-
-  {%- if page_paths -%}
-    <nav class="site-nav">
-      <ul>
+<header>
+  <div class="menu-bar">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label class="menu-button" for="menu-toggle" aria-label="メニューを開閉">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <a class="menu-site-logo" href="{{ '/' | relative_url }}">
+      blog.m7u.net
+    </a>
+    <nav class="menu-links" aria-label="サイトメニュー">
+      <ul class="menu-page-links">
+        <li><a href="{{ "/categories.html" | relative_url }}">カテゴリー</a></li>
+        <li><a href="{{ "/tags.html" | relative_url }}">タグ</a></li>
+      </ul>
+      <ul class="menu-site-links">
+        <li><a href="https://m7u.net/"><img src="{{ '/assets/m7unet.svg' | relative_url }}" alt="m7u.net"></a></li>
+        <li><a href="https://lab.m7u.net/"><img src="{{ '/assets/minayulab.svg' | relative_url }}" alt="みなゆらぼ"></a></li>
+      </ul>
+      <ul class="menu-social-links">
         <li>
-          <a class="page-link" href="{{ "/" | relative_url }}">
-            <svg class="svg-icon" viewbox="0 0 16 16">
-              <use xlink:href="{{ '/assets/icons/icons.svg#home' | relative_url }}" />
-            </svg>
-            <br>
-            Home
-          </a>
+          <a href="https://x.com/minagi_yu"><img src="{{ '/assets/social-icons/x.svg' | relative_url }}" alt="x"></a>
         </li>
         <li>
-          <a class="page-link" href="{{ "/about.html" | relative_url }}">
-            <svg class="svg-icon" viewbox="0 0 16 16">
-              <use xlink:href="{{ '/assets/icons/icons.svg#info' | relative_url }}" />
-            </svg>
-            <br>
-            About
-          </a>
+          <a href="https://github.com/minagi-yu"><img src="{{ '/assets/social-icons/github.svg' | relative_url }}" alt="GitHub"></a>
         </li>
-        <li>
-          <a class="page-link" href="{{ "/categories.html" | relative_url }}">
-            <svg class="svg-icon" viewbox="0 0 16 16">
-              <use xlink:href="{{ '/assets/icons/icons.svg#category' | relative_url }}" />
-            </svg>
-            <br>
-            Categories
-          </a>
-        </li>
-        <li>
-          <a class="page-link" href="{{ "/tags.html" | relative_url }}">
-            <svg class="svg-icon" viewbox="0 0 16 16">
-              <use xlink:href="{{ '/assets/icons/icons.svg#tag' | relative_url }}" />
-            </svg>
-            <br>
-            Tags
-          </a>
-        </li>
-        {% comment %}
-          {%- for path in page_paths -%}
-            {%- assign my_page = site.pages | where: "path", path | first -%}
-            {%- if my_page.title -%}
-            <li>
-                <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
-            </li>
-            {%- endif -%}
-          {%- endfor -%}
-        {% endcomment %}
       </ul>
     </nav>
-  {%- endif -%}
+  </div>
 </header>
