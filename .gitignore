@@ -3,3 +3,7 @@ _site
 .sass-cache
 .vscode
 .jekyll-cache
+.jekyll-metadata
+.bundle
+.direnv
+vendor
